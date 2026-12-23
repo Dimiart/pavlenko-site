@@ -69,6 +69,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .small{font-size:15px;line-height:1.45}
 .note{font-size:15px;line-height:1.45;color:#4d564f}
 .list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
+.list li{overflow-wrap:anywhere}
+.lit-h{margin:14px 0 0;font-size:18px;font-weight:600}
 .fold{border-top:1px solid #b9ae90}
 .fold-t{padding:14px 0;font-size:18px;font-weight:600;cursor:pointer}
 .fold-b{padding:6px 0 28px;display:flex;flex-direction:column;gap:14px}
