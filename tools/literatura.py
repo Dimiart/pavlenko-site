@@ -8,6 +8,8 @@ import html
 import json
 import re
 
+import sitemap
+
 SITE = 'https://pavlenko-funduk.pp.ua/'
 TOPICS = {  # код: (файл, заголовок, вступ, англійський опис)
     'sel': ('selektsiia', 'Селекція й генетика фундука',
@@ -175,12 +177,8 @@ for c, (f, h, intro, en) in TOPICS.items():
              [HOME, ALL, (h, name)])
     write(name, t.replace('href="literatura.html" aria-current="page"', 'href="literatura.html" aria-current="true"') + main + bottom)
 
-# Карта сайту
-names = ['', 'zhyttievyi-shliakh.html', 'naukova-robota.html', 'bibliohrafiia.html', 'literatura.html'] + \
-        [f'literatura-{t[0]}.html' for t in TOPICS.values()] + ['presa.html', 'fotoarkhiv.html']
-write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      ''.join(f'<url><loc>{SITE}{n}</loc><lastmod>{today}</lastmod></url>\n' for n in names) + '</urlset>\n')
 # Скільки праць, на сторінці «Наукова робота»
 nr = read('naukova-robota.html')
 write('naukova-robota.html', sub(r'\d+ прац\S* різних авторів про сорти', f'{works(len(rows))} різних авторів про сорти', nr))
+sitemap.build()
 print(len(rows), count)

@@ -12,6 +12,7 @@
 | `bibliohrafiia.html` | Бібліографія |
 | `literatura.html` | Література про фундук (праці різних авторів) |
 | `presa.html` | Преса і згадки |
+| `presa-*.html` | Окремі статті з преси |
 | `fotoarkhiv.html` | Фотоархів |
 | `404.html` | Сторінка помилки, переадресовує зі старих адрес |
 
@@ -22,3 +23,7 @@
 
 Список зберігається в `tools/literatura.json`. Після змін у ньому запустіть `python3 tools/literatura.py`: він оновить
 `literatura.html`, сторінки за темами `literatura-*.html` і карту сайту.
+
+## Карта сайту
+
+Після змін на інших сторінках запустіть `python3 tools/sitemap.py`, щоб оновити дати в `sitemap.xml`.
