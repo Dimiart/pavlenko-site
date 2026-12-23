@@ -10,6 +10,7 @@
 | `zhyttievyi-shliakh.html` | Життєвий шлях |
 | `naukova-robota.html` | Наукова робота |
 | `bibliohrafiia.html` | Бібліографія |
+| `literatura.html` | Література про фундук (праці різних авторів) |
 | `presa.html` | Преса і згадки |
 | `fotoarkhiv.html` | Фотоархів |
 | `404.html` | Сторінка помилки, переадресовує зі старих адрес |
