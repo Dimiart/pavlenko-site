@@ -3,12 +3,14 @@
 const LAT = { а: 'a', б: 'b', в: 'v', г: 'h', ґ: 'g', д: 'd', е: 'e', є: 'ie', ё: 'e', ж: 'zh', з: 'z', и: 'y', і: 'i', ї: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'iu', я: 'ia', ı: 'i', ł: 'l', ø: 'o' };
 const norm = (s) => s.toLowerCase().replace(/[а-яёєіїґıłø]/g, (c) => LAT[c]).normalize('NFKD')
   .replace(/[\u0300-\u036f'’ʼ`"«»“”]/g, '').replace(/[–—]/g, '-').replace(/\s+/g, ' ');
+// «Згадка» веде на чужий список літератури, а не на саму працю
+const sources = (el) => [...el.querySelectorAll('a')].filter((a) => a.textContent !== 'Згадка');
 const works = [...document.querySelectorAll('#works .work')].map((el) => ({
   el,
   year: parseInt(el.querySelector('b').textContent, 10) || 0,
-  link: !!el.querySelector('a'),
+  link: sources(el).length > 0,
   text: norm(el.querySelector('b').textContent + ' ' + el.querySelector('span').textContent + ' ' +
-    [...el.querySelectorAll('a')].map((a) => a.getAttribute('href')).join(' '))
+    sources(el).map((a) => a.getAttribute('href')).join(' '))
     .replace(/kosenko et opalko/g, ''), // автори латинської назви рослини, а не праці
 }));
 const STEP = 50;
