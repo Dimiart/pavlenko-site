@@ -58,6 +58,19 @@ def works(n):
     return f'{n} {word}'
 
 
+LATIN = (  # службові слова й назви ліщини, за якими впізнається мова назви латиницею
+    ('en', r'of|the|and|for|from|with|by|hazels?|hazelnuts?|filberts?'),
+    ('tr', r'fındı\w*|findik|çeşi\w+|üzerin\w*|bahçe\w*|belirlenmesi'),
+    ('it', r'nocciol\w*|coril\w+|della|delle|degli|nella|sull[ao]|coltura|cultivar di|ricerche|effetti|attività'),
+    ('pl', r'leszczyn\w*|orzech\w*|odmian\w*'),
+    ('fr', r'noiset\w+|du|des|chez|une?|culture du'),
+    ('de', r'hasel\w*|baumhasel|der|und|über|ueber|bei|vermehrung'),
+    ('es', r'avellanos?|la avellana|del|los|las|efectos?|morfología'),
+    ('ca', r'avellaner'),
+    ('sr', r'lesk[ae]|plodova'),
+    ('nl', r'hazelaar'),
+)
+
 def lang(text):
     title = text.split(' // ')[0]
     if 'ə' in title:
@@ -65,7 +78,12 @@ def lang(text):
     if 'Alunul' in title:
         return ' lang="ro"'
     if not re.search('[а-яіїєґ]', title, re.I):
+        for code, words in LATIN:
+            if re.search(rf'\b(?:{words})\b', title, re.I):
+                return f' lang="{code}"'
         return ' lang="en"'
+    if re.search('[қғҳў]', title, re.I):
+        return ' lang="uz"'
     return ' lang="ru"' if re.search('[ыэъё]', title, re.I) else ''
 
 
