@@ -117,4 +117,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .work b{flex:0 0 56px;font-weight:600;color:#8a4416}
 .work span{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
 .work a{flex:none;font-weight:600;padding:2px 0}
+.works{list-style:none;margin:0;padding:0}
+.work span a{font-weight:400;padding:0}
+.topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:4px 48px}
+.topics li{border-top:1px solid #b9ae90;padding:12px 0}
+.topics a{display:block;font-weight:600;padding:4px 0}
+.topics span{font-size:15px;color:#4d564f}
 @media print{.nav,.skip,#filters{display:none}}

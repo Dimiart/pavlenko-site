@@ -51,7 +51,7 @@ more.addEventListener('click', () => {
 // Зберігає знайдене текстовим файлом, який відкривається у Word і Блокноті
 save.addEventListener('click', () => {
   const lines = found.map((el, i) => (i + 1) + '. ' + el.querySelector('span').textContent +
-    [...el.querySelectorAll('a')].map((a) => ' ' + a.href).join(''));
+    [...el.querySelectorAll(':scope > a')].map((a) => ' ' + a.href).join(''));
   const text = '\uFEFFЛітература про фундук\r\nПраць у списку: ' + found.length + '\r\n' +
     location.origin + location.pathname + '\r\n\r\n' + lines.join('\r\n') + '\r\n';
   const a = document.createElement('a');
