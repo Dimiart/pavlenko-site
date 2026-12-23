@@ -53,7 +53,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
 /* Повторювані елементи */
 .page{font-family:'Golos Text',system-ui,sans-serif;font-size:17px;line-height:1.6;color:#1d2420;background:#efeadb;overflow-x:clip}
-.text{max-width:40em}
+.lead{font-size:19px}
+@media (min-width:900px){.read .text{font-size:18px;line-height:1.7}.read .lead{font-size:20px}}
 .wrap{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
 .sec-paper{background:#efeadb;padding:clamp(52px,7vw,92px) clamp(20px,5vw,64px)}
 .sec-white{background:#ffffff;padding:clamp(52px,7vw,92px) clamp(20px,5vw,64px)}
