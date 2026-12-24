@@ -1,9 +1,10 @@
-"""Оновлює sitemap.xml: усі сторінки сайту з датою останньої зміни.
+"""Оновлює sitemap.xml: усі сторінки сайту з датою останньої зміни та їхні зображення.
 
 Запуск із кореня репозиторію: python3 tools/sitemap.py
 """
 import datetime
 import glob
+import re
 import subprocess
 
 SITE = 'https://pavlenko-funduk.pp.ua/'
@@ -19,12 +20,18 @@ def changed(name):
     return date or datetime.date.today().isoformat()
 
 
+def images(name):
+    """Зображення сторінки без повторів, для пошуку картинок."""
+    found = re.findall(r'<img[^>]*\bsrc="(img/[^"]+)"', open(name, encoding='utf8').read())
+    return ''.join(f'<image:image><image:loc>{SITE}{src}</image:loc></image:image>' for src in dict.fromkeys(found))
+
+
 def build():
     names = sorted(set(glob.glob('*.html')) - {'404.html', 'index.html'})
     rows = [('', 'index.html')] + [(n, n) for n in names]
     open('sitemap.xml', 'w', encoding='utf8').write(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        ''.join(f'<url><loc>{SITE}{url}</loc><lastmod>{changed(name)}</lastmod></url>\n' for url, name in rows) + '</urlset>\n')
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+        ''.join(f'<url><loc>{SITE}{url}</loc><lastmod>{changed(name)}</lastmod>{images(name)}</url>\n' for url, name in rows) + '</urlset>\n')
 
 
 if __name__ == '__main__':
