@@ -129,6 +129,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .orig-l{font-weight:600}
 .orig-t{font-family:Oranienbaum,Georgia,serif;font-size:clamp(26px,3vw,36px);line-height:1.15}
 .book-u{font-size:15px;line-height:1.4}
+.book-u a{display:inline-block;padding:4px 0;color:#f0c48a;font-weight:600}
+.book-u a:hover{color:#fff}
 .book .orig{color:inherit;border-color:#a9826f}
 
 /* Повні тексти праць */
