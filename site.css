@@ -129,3 +129,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .orig-t{font-family:Oranienbaum,Georgia,serif;font-size:clamp(26px,3vw,36px);line-height:1.15}
 .book-u{font-size:15px;line-height:1.4}
 .book .orig{color:inherit;border-color:#a9826f}
+
+/* Повні тексти праць */
+.tbl{overflow-x:auto;margin:8px 0;outline-offset:2px}
+.tbl table{border-collapse:collapse;min-width:100%;font-size:16px;line-height:1.4}
+.tbl caption{text-align:left;font-weight:600;padding-bottom:12px}
+.tbl th,.tbl td{padding:8px 12px;border-bottom:1px solid #d9d2bd;text-align:right;vertical-align:bottom;font-variant-numeric:tabular-nums}
+.tbl thead th{font-size:14px;font-weight:600;border-bottom:2px solid #1e3b2c;min-width:84px}
+.tbl th:first-child{text-align:left;padding-left:0;font-weight:400;min-width:150px}
+.tbl thead th:first-child{font-weight:600}
+.tbl .grp th{font-weight:600;color:#8a4416;padding-top:18px}
+.fig{font-size:15px;line-height:1.45;color:#4d564f;border-left:3px solid #b9ae90;padding-left:14px}
+.miss{color:#7a3a10;font-style:italic}
+@media (max-width:640px){.tbl th,.tbl td{padding:8px 8px}.tbl thead th{font-size:13px;min-width:64px}.tbl th:first-child{min-width:112px;max-width:140px;position:sticky;left:0;background:#fff}.tbl .grp th:first-child{max-width:none;position:static}}

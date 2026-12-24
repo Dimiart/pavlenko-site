@@ -1,7 +1,7 @@
 // Пошук і фільтри у списку праць
 const works = [...document.querySelectorAll('#works .work')];
 const state = { theme: 'all', dec: 'all', all: false };
-const q = document.getElementById('q'), scan = document.getElementById('scan');
+const q = document.getElementById('q'), scan = document.getElementById('scan'), full = document.getElementById('full');
 const count = document.getElementById('count'), more = document.getElementById('more');
 const FIRST = 25;
 
@@ -11,6 +11,7 @@ function update() {
     (state.theme === 'all' || w.dataset.c === state.theme) &&
     (state.dec === 'all' || w.querySelector('b').textContent.startsWith(state.dec)) &&
     (!scan.checked || w.querySelector('a')) &&
+    (!full.checked || w.querySelector('a[href$=".html"]')) &&
     (!words || (w.querySelector('b').textContent + ' ' + w.querySelector('span').textContent).toLowerCase().includes(words)));
   const shown = new Set(state.all ? hit : hit.slice(0, FIRST));
   works.forEach((w) => { w.hidden = !shown.has(w); });
@@ -28,7 +29,7 @@ for (const key of ['theme', 'dec']) {
   }));
 }
 q.addEventListener('input', () => { state.all = false; update(); });
-scan.addEventListener('change', () => { state.all = false; update(); });
+for (const box of [scan, full]) box.addEventListener('change', () => { state.all = false; update(); });
 more.addEventListener('click', () => { state.all = true; update(); });
 document.getElementById('filters').hidden = false;
 update();
