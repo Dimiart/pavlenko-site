@@ -123,3 +123,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .topics a{display:block;font-weight:600;padding:4px 0}
 .topics span{font-size:15px;color:#4d564f}
 @media print{.nav,.skip,#filters{display:none}}
+
+.orig{border-top:1px solid #b9ae90;padding-top:10px;font-size:15px;line-height:1.5;color:#4d564f;display:flex;flex-direction:column;gap:8px}
+.orig-l{font-weight:600}
+.orig-t{font-family:Oranienbaum,Georgia,serif;font-size:clamp(26px,3vw,36px);line-height:1.15}
+.book-u{font-size:15px;line-height:1.4}
+.book .orig{color:inherit;border-color:#a9826f}
