@@ -73,9 +73,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .foot-text{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .foot-h{font-family:Oranienbaum,Georgia,serif;font-weight:400;font-size:36px;line-height:1.12}
 .foot-menu{flex:0 1 220px;display:flex;flex-direction:column;font-size:16px}
-.foot-in{background:url(img/rozsyp-funduka.svg) no-repeat right bottom 6px/min(190px,42vw) auto}
-@media (min-width:760px){.foot-in{background-position:right 250px bottom 6px;background-size:210px auto}}
-@media (min-width:1100px){.foot-in{background-position:right 290px bottom 10px;background-size:300px auto}}
+.foot-in{background:url(img/rozsyp-funduka.svg) no-repeat right bottom 6px/min(170px,40vw) auto}
+@media (min-width:760px){.foot-in{background-position:right 246px bottom 2px;background-size:170px auto}}
+@media (min-width:960px){.foot-in{background-position:right 270px bottom 4px;background-size:250px auto}}
+@media (min-width:1280px){.foot-in{background-position:right 280px bottom 10px;background-size:310px auto}}
 .cap{font-size:15px;line-height:1.45;margin-top:10px}
 .by{font-size:15px;color:#4d564f}
 .small{font-size:15px;line-height:1.45}
