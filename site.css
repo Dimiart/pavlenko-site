@@ -102,7 +102,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .gold{color:#f0c48a}
 .book-d{font-size:15px;line-height:1.5}
 .book-s{padding:10px 0;cursor:pointer}
-.book-b{display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.book-b{display:flex;flex-direction:column;gap:8px;padding-bottom:8px;overflow-wrap:anywhere}
+.book-b a{color:#f0c48a}
+.book-b a:hover{color:#fff}
 .art-s{padding:20px 0;display:flex;flex-wrap:wrap;gap:6px 40px;align-items:baseline}
 .art-src{flex:0 0 200px;font-size:15px;line-height:1.45;color:#4d564f}
 .art-date{display:block;color:#8a4416;font-weight:600}
