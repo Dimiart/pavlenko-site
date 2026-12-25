@@ -18,6 +18,10 @@
 <link rel="preload" href="fonts/oranienbaum-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/golos-text-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<style>
+.tree { display: none }
+@media (min-width: 1300px) { .tree { display: block; position: absolute; right: 312px; bottom: 14px; width: 214px; height: auto } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Перейти до вмісту</a>
@@ -35,11 +39,12 @@
 </nav>
 </div>
 <main id="main"><header style="background: #1e3b2c; color: #f3efe2; padding: 24px clamp(20px, 5vw, 64px) 0">
-<div style="max-width: 1152px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<div style="position: relative; max-width: 1152px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
 <div style="flex: 999 1 420px; min-width: 0; padding-bottom: 56px; display: flex; flex-direction: column; gap: 22px">
 <h1 style="font-family: Oranienbaum, Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 78px); line-height: 1">Життєвий шлях</h1>
 <p style="font-size: 19px; max-width: 32em">Починав завідувачем сільського магазину в Боровій, а став автором сортів горіхів, відзначених на міжнародних виставках. Майже все його життя пов’язане з одним інститутом і лісом.</p>
 </div>
+<img class="tree" src="img/derevtse-lishchyny.svg" width="275" height="344" alt="">
 <img src="img/fedir-andrianovych-pavlenko-portret.webp" width="1000" height="1329" decoding="async" alt="Портрет Федора Андріановича Павленка, лісівника й селекціонера фундука, у середньому віці" style="display: block; width: 100%; flex: 1 1 260px; min-width: 0; max-width: 340px; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 12%">
 </div>
 </header>

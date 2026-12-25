@@ -128,7 +128,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .topics li{border-top:1px solid #b9ae90;padding:12px 0}
 .topics a{display:block;font-weight:600;padding:4px 0}
 .topics span{font-size:15px;color:#4d564f}
-@media print{.foot-in{background:none}.nav,.skip,#filters{display:none}}
+.bowl{display:none}
+@media (min-width:1120px) and (scripting:enabled){.bowl{display:block;position:absolute;right:40px;top:34px;width:300px;height:auto}}
+@media print{.foot-in{background:none}.nav,.skip,#filters,.bowl{display:none}}
 
 .orig{border-top:1px solid #b9ae90;padding-top:10px;font-size:15px;line-height:1.5;color:#4d564f;display:flex;flex-direction:column;gap:8px}
 .orig-l{font-weight:600}
