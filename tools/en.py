@@ -265,6 +265,8 @@ if __name__ == '__main__':
             if re.match(r'\d+\|', line):
                 n, text = line.rstrip('\n').split('|', 1)
                 src = ids[n]
+                if re.fullmatch(r'=\d+', text):  # той самий текст з іншою пунктуацією
+                    text = memory[ids[text[1:]]]
                 if text.startswith('+'):  # запис бібліографії: оригінал лишається, переклад назви додаємо в дужках
                     k = src.rindex('</2>')
                     text = src[:k].rstrip() + f' [{text[1:]}]' + src[k:]
