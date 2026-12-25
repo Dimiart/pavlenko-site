@@ -20,10 +20,7 @@
 <link rel="stylesheet" href="site.css">
 <style>
 .tree { display: none }
-@media (min-width: 1300px) { .tree { display: block; position: absolute; right: 312px; bottom: 14px; width: 214px; height: auto } }
-#biohrafiia { background-image: url(img/kontur-hilochky-terakota.svg); background-repeat: no-repeat; background-size: 170px auto; background-position: right -24px top 8px }
-@media (min-width: 1060px) { #biohrafiia { background-size: 290px auto; background-position: right -20px top 10px } }
-@media (min-width: 1800px) { #biohrafiia { background-size: 780px auto; background-position: calc(50% + 955px) 110px } }
+@media (min-width: 1200px) { .tree { display: block; flex: none; width: 200px; height: auto; margin: 0 -20px 14px 0 } }
 </style>
 </head>
 <body>
@@ -42,12 +39,12 @@
 </nav>
 </div>
 <main id="main"><header style="background: #1e3b2c; color: #f3efe2; padding: 24px clamp(20px, 5vw, 64px) 0">
-<div style="position: relative; max-width: 1152px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<div style="max-width: 1152px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<img class="tree" src="img/derevtse-lishchyny.svg" width="275" height="344" alt="">
 <div style="flex: 999 1 420px; min-width: 0; padding-bottom: 56px; display: flex; flex-direction: column; gap: 22px">
 <h1 style="font-family: Oranienbaum, Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 78px); line-height: 1">Життєвий шлях</h1>
 <p style="font-size: 19px; max-width: 32em">Починав завідувачем сільського магазину в Боровій, а став автором сортів горіхів, відзначених на міжнародних виставках. Майже все його життя пов’язане з одним інститутом і лісом.</p>
 </div>
-<img class="tree" src="img/derevtse-lishchyny.svg" width="275" height="344" alt="">
 <img src="img/fedir-andrianovych-pavlenko-portret.webp" width="1000" height="1329" decoding="async" alt="Портрет Федора Андріановича Павленка, лісівника й селекціонера фундука, у середньому віці" style="display: block; width: 100%; flex: 1 1 260px; min-width: 0; max-width: 340px; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 12%">
 </div>
 </header>
