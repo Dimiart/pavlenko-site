@@ -191,7 +191,7 @@ for c, (f, h, intro, en) in TOPICS.items():
 </div>
 </section>
 '''
-    t = head(top, name, f'{h}: література, {works(len(part))} | Hazelnut', f'{intro} Список літератури: {works(len(part))} різних авторів із посиланнями на джерела.',
+    t = head(re.sub(r'<style>.*?</style>\n', '', top, flags=re.S), name, f'{h}: література, {works(len(part))} | Hazelnut', f'{intro} Список літератури: {works(len(part))} різних авторів із посиланнями на джерела.',
              [HOME, ALL, (h, name)])
     write(name, t.replace('href="literatura.html" aria-current="page"', 'href="literatura.html" aria-current="true"') + main + bottom)
 
