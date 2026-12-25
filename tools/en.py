@@ -176,7 +176,8 @@ def head(src, page):
             if isinstance(v, dict):
                 return {a: walk(b, a) for a, b in v.items()}
             if isinstance(v, list):
-                return [walk(b, k) for b in v]
+                out = [walk(b, k) for b in v]
+                return list(dict.fromkeys(out)) if all(isinstance(b, str) for b in out) else out
             if isinstance(v, str):
                 if k == 'inLanguage':
                     return 'en'
@@ -189,7 +190,7 @@ def head(src, page):
     src = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld, src, flags=re.S)
     src = re.sub(r'(<title>)(.*?)(</title>)', lambda m: m[1] + html.escape(html.unescape(plain(tr(m[2], page))), quote=False) + m[3], src)
     src = re.sub(r'<meta [^>]*>', lambda m: attrs(m[0], page), src)
-    src = src.replace('uk_UA', 'en_GB')
+    src = src.replace('uk_UA', 'en_GB').replace('-cyrillic-400.woff2', '-latin-400.woff2')
     return re.sub(r'((?:rel="canonical" href|property="og:url" content)=")' + re.escape(SITE), r'\1' + SITE + 'en/', src)
 
 
@@ -254,6 +255,9 @@ def build(page):
     k = s.index('<body')
     t = head(s[:k], page).replace('<html lang="uk"', '<html lang="en"') + body(s[k:], page)
     t = note(switch(paths(t), page, True), page)
+    # у буклеті 1992 року є власний англійський текст: пояснюємо, що далі не наш переклад
+    own = '<h2 lang="en" class="h3">'
+    t = t.replace(own, '<p class="text" style="border-top: 1px solid; padding-top: 24px"><i>The booklet also has its own English text. It is given below as printed in 1992.</i></p>\n' + own, 1)
     os.makedirs('en', exist_ok=True)
     open('en/' + page, 'w', encoding='utf8').write(t)
 

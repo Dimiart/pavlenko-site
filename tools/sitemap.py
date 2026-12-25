@@ -22,13 +22,14 @@ def changed(name):
 
 def images(name):
     """Зображення сторінки без повторів, для пошуку картинок."""
-    found = re.findall(r'<img[^>]*\bsrc="(img/[^"]+)"', open(name, encoding='utf8').read())
+    found = re.findall(r'<img[^>]*\bsrc="(?:\.\./)?(img/[^"]+)"', open(name, encoding='utf8').read())
     return ''.join(f'<image:image><image:loc>{SITE}{src}</image:loc></image:image>' for src in dict.fromkeys(found))
 
 
 def build():
     names = sorted(set(glob.glob('*.html')) - {'404.html', 'index.html'})
     rows = [('', 'index.html')] + [(n, n) for n in names]
+    rows += [('en/', 'en/index.html')] + [(n, n) for n in sorted(glob.glob('en/*.html')) if n != 'en/index.html']
     open('sitemap.xml', 'w', encoding='utf8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
         ''.join(f'<url><loc>{SITE}{url}</loc><lastmod>{changed(name)}</lastmod>{images(name)}</url>\n' for url, name in rows) + '</urlset>\n')
