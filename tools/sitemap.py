@@ -6,6 +6,7 @@
 Запуск із кореня репозиторію: python3 tools/sitemap.py
 """
 import datetime
+import functools
 import glob
 import re
 import subprocess
@@ -17,9 +18,21 @@ def git(*args):
     return subprocess.run(['git', *args], capture_output=True, text=True, check=True).stdout.strip()
 
 
+def main(text):
+    """Вміст сторінки без шапки, меню й службових тегів."""
+    m = re.search(r'<main.*?</main>', text, re.S)
+    return m[0] if m else text
+
+
+@functools.lru_cache(None)
 def changed(name):
-    """Дата останнього коміту файла, а для ще не збережених змін сьогоднішня."""
-    date = '' if git('status', '--porcelain', '--', name) else git('log', '-1', '--format=%cs', '--', name)
+    """Дата останньої зміни самого вмісту: правки тегів чи меню датою оновлення не вважаємо."""
+    now, date = main(open(name, encoding='utf8').read()), None
+    for row in git('log', '--format=%h %cs', '--', name).splitlines():
+        commit, day = row.split()
+        if main(git('show', f'{commit}:{name}')).strip() != now.strip():
+            break
+        date = day
     return date or datetime.date.today().isoformat()
 
 

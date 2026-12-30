@@ -197,6 +197,7 @@ def head(src, page):
 def paths(s):
     """Стилі, скрипти, шрифти й зображення лежать на рівень вище."""
     s = re.sub(r'\b(href|src|srcset)="(?=(?:img|fonts)/|site\.css|favicon|[\w-]+\.js")', r'\1="../', s)
+    s = re.sub(r'(?<=w, )(?=img/)', '../', s)  # решта адрес у srcset
     for f in SCRIPTS:
         s = s.replace(f'"../{f}"', f'"{f}"')
     return s.replace('url(img/', 'url(../img/')
