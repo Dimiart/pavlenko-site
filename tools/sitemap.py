@@ -1,5 +1,8 @@
 """Оновлює sitemap.xml: усі сторінки сайту з датою останньої зміни та їхні зображення.
 
+Поруч пише sitemap-pages.xml: ті самі сторінки без зображень. Його подано в Search Console
+під новою адресою, бо для sitemap.xml Google тримає стару помилку «Не получено».
+
 Запуск із кореня репозиторію: python3 tools/sitemap.py
 """
 import datetime
@@ -33,6 +36,9 @@ def build():
     open('sitemap.xml', 'w', encoding='utf8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
         ''.join(f'<url><loc>{SITE}{url}</loc><lastmod>{changed(name)}</lastmod>{images(name)}</url>\n' for url, name in rows) + '</urlset>\n')
+    open('sitemap-pages.xml', 'w', encoding='utf8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        ''.join(f'<url><loc>{SITE}{url}</loc><lastmod>{changed(name)}</lastmod></url>\n' for url, name in rows) + '</urlset>\n')
 
 
 if __name__ == '__main__':

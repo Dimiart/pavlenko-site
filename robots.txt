@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://pavlenko-funduk.pp.ua/sitemap.xml
+Sitemap: https://pavlenko-funduk.pp.ua/sitemap-pages.xml
