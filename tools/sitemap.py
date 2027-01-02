@@ -2,6 +2,7 @@
 
 Поруч пише sitemap-pages.xml: ті самі сторінки без зображень. Його подано в Search Console
 під новою адресою, бо для sitemap.xml Google тримає стару помилку «Не получено».
+Ще поруч sitemap.txt, простий список адрес: XML-карти сайтів на GitHub Pages Google часто не читає.
 
 Запуск із кореня репозиторію: python3 tools/sitemap.py
 """
@@ -52,6 +53,7 @@ def build():
     open('sitemap-pages.xml', 'w', encoding='utf8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'<url><loc>{SITE}{url}</loc><lastmod>{changed(name)}</lastmod></url>\n' for url, name in rows) + '</urlset>\n')
+    open('sitemap.txt', 'w', encoding='utf8').write(''.join(f'{SITE}{url}\n' for url, _ in rows))
 
 
 if __name__ == '__main__':
